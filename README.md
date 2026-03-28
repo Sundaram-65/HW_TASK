@@ -65,7 +65,7 @@ project/
    source /path/to/project/schema.sql;
    ```
    Or paste the contents of `schema.sql` directly. This creates:
-   - `internship_db` database
+   - `HW_db` database
    - `auth_user` table
    - `teachers` table (with foreign key to auth_user)
 
@@ -162,14 +162,3 @@ One-to-one: each teacher row maps to exactly one auth_user row via `user_id UNIQ
 
 ---
 
-## 🎯 Key Concepts to Explain in Interview
-
-1. **JWT Flow**: User logs in → server generates token → client stores in localStorage → sends as `Authorization: Bearer <token>` header on protected requests → middleware verifies it.
-
-2. **bcrypt**: Passwords are hashed with salt rounds=10. We never store plain text passwords. On login, `bcrypt.compare()` checks the hash.
-
-3. **DB Transaction**: `createTeacherWithUser` uses `beginTransaction()` / `commit()` / `rollback()` to ensure atomicity — if inserting the teacher fails, the user row is also rolled back.
-
-4. **MVC Pattern**: Routes → Controllers → Models → DB. Each layer has one responsibility.
-
-5. **PrivateRoute in React**: Checks for token in localStorage; redirects to `/login` if missing.
