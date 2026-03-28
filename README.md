@@ -1,4 +1,4 @@
-#  Internship Assignment — Full Stack Teacher Portal
+#Full Stack Teacher Portal HW_TASK
 
 ## Tech Stack
 - **Frontend**: React.js (functional components + hooks)
